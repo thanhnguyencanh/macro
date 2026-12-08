@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARCO · PAIRS Lab</title>
+<meta name="description" content="MARCO, mission-aware runtime conflict resolution for task-dependent multi-robot systems. Robots resolve conflicts by their effect on the whole mission. Code, video and results.">
+<meta property="og:title" content="MARCO: Mission-Aware Runtime Conflict Resolution for Task-Dependent Multi-Robot Systems">
+<meta property="og:description" content="MARCO · under review at IEEE T-ASE · PAIRS Lab">
+<meta property="og:image" content="images/video-poster.jpg">
+<meta name="theme-color" content="#063a7a">
+<link rel="icon" href="https://pairs-lab.github.io/images/brand/pairs-lab-icon-32.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="lab" href="https://pairs-lab.github.io/"><img src="https://pairs-lab.github.io/images/brand/pairs-lab-horizontal.png" alt="PAIRS Lab" width="120" height="35"></a>
+    <nav class="toc" aria-label="Sections"><a href="#abstract">Abstract</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#ablation">Ablation</a><a href="#deploy">Deployment</a><a href="#cite">Cite</a></nav>
+    <a class="gh" href="https://github.com/pairs-lab/MACRO" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-paper">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="venue"><span>Under review</span> IEEE T-ASE · 2026</p>
+      <h1>MARCO</h1>
+      <p class="subtitle">Mission-aware runtime conflict resolution for task-dependent multi-robot systems</p>
+      <p class="authors">
+        <a href="https://pairs-lab.github.io/people/thang-tran-viet/">Thang Tran Viet</a><sup>1†</sup>,
+        <a href="https://thanhnguyencanh.github.io/">Thanh Nguyen Canh</a><sup>2†</sup>,
+        <a href="https://pairs-lab.github.io/people/manh-do-duc/">Duc Manh Do</a><sup>1</sup>,
+        <a href="https://pairs-lab.github.io/people/phuc-dinh-van/">Phuc Dinh Van</a><sup>1</sup>,
+        <a href="https://sites.google.com/site/xiemhoang/">Xiem HoangVan</a><sup>1*</sup>,
+        <a href="https://www.jaist.ac.jp/robot/">Nak Young Chong</a><sup>2,3*</sup>
+      </p>
+      <p class="affils"><sup>1</sup>VNU University of Engineering and Technology &nbsp; <sup>2</sup>Japan Advanced Institute of Science and Technology &nbsp; <sup>3</sup>Hanyang University<br><sup>†</sup>equal contribution &nbsp; <sup>*</sup>corresponding authors</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/pairs-lab/MACRO">Code <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="#video">Video <span aria-hidden="true">▶</span></a>
+      </div>
+    </div>
+    <figure class="teaser">
+      <video autoplay muted loop playsinline poster="videos/teaser.jpg" aria-label="Three robots in AI2-THOR carry out a household mission while MARCO resolves a head-on conflict"><source src="videos/teaser.mp4" type="video/mp4"></video>
+      <figcaption>Who yields, and how, for the whole mission.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap"><dl class="counters" id="headline"></dl></div>
+</section>
+
+<section class="block" id="abstract">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">01 · Abstract</p>
+      <h2>Resolve each conflict by its effect on the <em>whole mission</em></h2>
+    </div>
+    <div class="prose">
+      <p>Multi-robot systems executing task-dependent missions in constrained environments frequently encounter motion conflicts at shared resources such as aisles, intersections and doorways. Existing online conflict-resolution methods rely on local priorities or path-level costs and often overlook the mission-level impact of delays propagated through task dependencies, while online task-motion replanning is computationally expensive.</p>
+      <p>We present <strong>MARCO</strong>, a mission-aware conflict-resolution framework that evaluates alternative resolutions according to their <strong>effect on the remaining mission makespan</strong>. MARCO combines an offline chain-based branch-and-bound assignment (<strong>Chain-BnB</strong>) with an online conflict-resolution method, <strong>Multi-branch Disjunctive Graph Search (MDGS)</strong>. MDGS models candidate actions, including waiting, rerouting and coordinated multi-robot clearance maneuvers, as branches of an execution graph that captures both robot motion and remaining task dependencies, and selects the action with the smallest predicted makespan. Under an event-triggered execution scheme, committed decisions remain free of collisions and circular waits despite execution delays.</p>
+      <p>In simulation MARCO consistently completes all tested missions and reduces makespan by up to 11.0% compared with representative local decision rules. Experiments in AI2-THOR and on physical robots further demonstrate the practicality of the framework. Mission-aware conflict resolution can substantially improve mission efficiency without the computational cost of repeated task-motion replanning.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="video">
+  <div class="wrap">
+    <p class="kicker">02 · Video</p>
+    <h2>MARCO in five minutes</h2>
+    <div class="yt" id="yt" data-id="VHCsN0iQzPI">
+      <button type="button" class="yt-play" aria-label="Play the MARCO video on YouTube">
+        <img src="images/video-poster.jpg" alt="" loading="lazy">
+        <span class="yt-btn" aria-hidden="true">▶</span>
+        <span class="yt-note">Plays from YouTube (youtube-nocookie.com) when you click</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="wrap">
+    <p class="kicker">03 · Method</p>
+    <h2>Plan the mission once, resolve conflicts at runtime</h2>
+    <div class="method-grid">
+      <figure class="figure"><img src="images/overview.jpg" alt="MARCO overview. System input with instruction, workspace and robot team; task planning with LLM planning, a task DAG and Chain-BnB; parallel execution; and online conflict resolution by MDGS with branch generation, branch prediction, longest path and branch selection." width="1000" height="1247" loading="lazy"><figcaption>Fig. 1: overview of MARCO. Offline task planning (A–C), parallel execution (D) and online conflict resolution by MDGS (E–H).</figcaption></figure>
+      <ol class="steps one">
+        <li><b>A</b><h3>LLM planning and task DAG</h3><p>An LLM turns the instruction into tasks, and their precedence forms a task graph (DAG).</p></li>
+        <li><b>C</b><h3>Chain-BnB assignment</h3><p>Tasks are grouped into dependency chains, and a branch-and-bound search assigns whole chains to capable robots before execution.</p></li>
+        <li><b>D</b><h3>Parallel execution</h3><p>Robots execute their task sequences in parallel, respecting precedence, until a spatial conflict is detected.</p></li>
+        <li><b>E</b><h3>Branch generation</h3><p>For the conflict group MDGS generates candidate resolutions as branches, from waiting and rerouting to composed clearance, where several robots move aside together.</p></li>
+        <li><b>F–G</b><h3>Branch prediction</h3><p>Each branch edits the execution graph of motions and remaining tasks, and its longest path predicts the remaining mission makespan.</p></li>
+        <li><b>H</b><h3>Branch selection</h3><p>The branch with the smallest predicted makespan is committed under an event-triggered scheme that stays free of collisions and circular waits.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="results">
+  <div class="wrap">
+    <p class="kicker">04 · Results</p>
+    <h2>Every mission solved, with the highest efficiency</h2>
+    <p class="lead">Comparison with external baselines in four rooms, on 20 controlled and 52 randomized missions. Pick a dataset, a room and a metric. SQG, makespan T, travel and computation are averaged over each method's solved missions, so they compare fairly only among methods that solve every mission.</p>
+    <div class="tabs" role="tablist" id="ds-tabs"></div>
+    <div class="metric-row" id="room-tabs" role="group" aria-label="Room"></div>
+    <div class="metric-row" id="metric-tabs" role="group" aria-label="Metric"></div>
+    <figure class="chart" id="ext-chart"><figcaption><strong id="ext-title"></strong><span id="ext-sub"></span></figcaption><div class="bars"></div></figure>
+    <p class="verdict" id="ext-verdict" role="status"></p>
+    <figure class="figure"><img src="images/qualitative.jpg" alt="Qualitative results. Three robots cross one narrow passage with MARCO, PathAware, PIBT, LaCAM and CoordORU, and the final states of two dense missions with 14 and 16 robots completed by MARCO." width="1600" height="561" loading="lazy"><figcaption>Fig. 8: qualitative results. (a) Three robots crossing one narrow passage at t = 2.5 s, 5 s and the end, where R1 has the longest remaining task chain. (b) Final states of the two dense missions, which only MARCO completes.</figcaption></figure>
+    <figure class="figure figure-narrow"><img src="images/difficulty.jpg" alt="Success rate and success-weighted efficiency versus the number of conflicts for all methods." width="1000" height="421" loading="lazy"><figcaption>Fig. 9: success rate (left) and success-weighted efficiency E (right) versus the number of conflicts in the interaction-free plan, pooled over both datasets. The four groups contain 21, 29, 11 and 11 missions.</figcaption></figure>
+  </div>
+</section>
+
+<section class="block" id="local">
+  <div class="wrap">
+    <p class="kicker">05 · Local rules</p>
+    <h2>Mission-aware choices beat local decision rules</h2>
+    <p class="lead">All rules receive the same candidates and differ only in how they select one. Over the 20 controlled missions MARCO shortens the makespan by up to 11.0%.</p>
+    <div class="metric-row" id="loc-ds" role="group" aria-label="Dataset"></div>
+    <div class="metric-row" id="loc-metric" role="group" aria-label="Metric"></div>
+    <figure class="chart" id="loc-chart"><figcaption><strong id="loc-title"></strong><span>lower is better</span></figcaption><div class="bars"></div></figure>
+  </div>
+</section>
+
+<section class="block alt" id="ablation">
+  <div class="wrap">
+    <p class="kicker">06 · Ablation</p>
+    <h2>Why the whole mission matters</h2>
+    <div class="two-figs">
+      <div>
+        <h3>A two-robot bottleneck</h3>
+        <p class="note">The downstream duration of one robot is varied. When the other robot has the longer remaining branch, MARCO lets it pass first and saves 2.35 s, while a local rule always sends the same robot first.</p>
+        <div class="table-scroll"><table class="data-table" id="crit-table"><thead><tr><th>ΔΛ<sup>down</sup> (s)</th><th>First robot MARCO</th><th>First robot local</th><th>T MARCO (s)</th><th>T local (s)</th><th>Reduction</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div>
+        <h3>Components on the controlled missions</h3>
+        <p class="note">Removing the future prediction or the composed clearance makes the missions longer.</p>
+        <div class="table-scroll"><table class="data-table" id="abl-table"><thead><tr><th>Variant</th><th>Makespan (s)</th><th>Comp. (s)</th><th>ΔT (s)</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+    <div class="two-figs">
+      <figure class="figure"><img src="images/scalability.jpg" alt="Conflict-group scalability for 2 to 10 robots, computation time and expanded states." width="1000" height="413" loading="lazy"><figcaption>Fig. 10: conflict-group scalability for 2–10 robots, (a) computation time and (b) expanded search states. Lines show the median and dots the individual trials.</figcaption></figure>
+      <figure class="figure"><img src="images/assignment.jpg" alt="Assignment computation time of Chain-BnB against Atomic-BnB and MILP, and against the number of candidate robots." width="1000" height="422" loading="lazy"><figcaption>Fig. 11: assignment computation time. (a) Mean versus the number of tasks, with four robots. (b) Chain-BnB with 2–100 candidate robots and DAGs of 4–9 tasks on the MovingAI warehouse map.</figcaption></figure>
+    </div>
+    <p class="note">Conflicts among up to four robots are resolved in a median of under 0.8 s, and Chain-BnB assigns task chains among up to 100 candidate robots in a median of under 4 s.</p>
+  </div>
+</section>
+
+<section class="block" id="deploy">
+  <div class="wrap">
+    <p class="kicker">07 · Deployment</p>
+    <h2>From a household simulator to real robots</h2>
+    <figure class="figure"><img src="images/ai2thor.jpg" alt="A household mission in AI2-THOR with three robots, from the initial state to a head-on conflict, the intervention and the resumed tasks." width="1600" height="367" loading="lazy"><figcaption>Fig. 12: household mission in AI2-THOR. Blue marks targets, the red ellipse the conflict, dashed boxes previous positions, and circled numbers the execution order. R2 yields so that R1, on the longer remaining branch, passes first.</figcaption></figure>
+    <div class="method-grid">
+      <figure class="figure"><img src="images/realworld.jpg" alt="Real-world execution with three TurtleBot 4 robots in a T-junction. R3 clears the pocket, R2 yields inside it and R1 passes before R2 continues." width="900" height="961" loading="lazy"><figcaption>Fig. 13: real-world execution. R3 clears the pocket, R2 yields inside it, and R1 passes before R2 continues.</figcaption></figure>
+      <div>
+        <p class="prose">MARCO runs on TurtleBot 4 robots with ROS 2 Humble, AMCL and Nav2 in a T-junction whose 0.8 m corridors are too narrow for two robots to pass. It completes 9 of 10 trials, with a median planning time of 0.21 s per conflict.</p>
+        <p class="prose">The events of the trial happen in the predicted order, but later than predicted. The prediction assumes constant-speed holonomic motion while the differential-drive robots stop and rotate in the narrow passage. The lag does not change the order of motions, on which safety relies.</p>
+        <div class="table-scroll"><table class="data-table" id="real-table"><caption>Predicted and observed event times in the trial of Fig. 13</caption><thead><tr><th>Event</th><th>Predicted (s)</th><th>Observed (s)</th><th>Lag (s)</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+    <p class="note">Limitations. The advantage narrows when conflicts are sparse, the simulations assume the nominal model in small workspaces, the bounded candidate set and finite horizon preclude global optimality, liveness is not guaranteed, and computation grows for groups of ten robots.</p>
+  </div>
+</section>
+
+<section class="block alt" id="cite">
+  <div class="wrap">
+    <p class="kicker">08 · Cite</p>
+    <h2>Citation</h2>
+    <div class="bib"><pre id="bibtex">@misc{tranviet2026marco,
+  title  = {MARCO: Mission-Aware Runtime Conflict Resolution for Task-Dependent Multi-Robot Systems},
+  author = {Tran Viet, Thang and Canh, Thanh Nguyen and Do, Duc Manh and Dinh Van, Phuc and HoangVan, Xiem and Chong, Nak Young},
+  note   = {Under review at IEEE Transactions on Automation Science and Engineering},
+  year   = {2026}
+}</pre><button type="button" class="copy" id="copy-bib">Copy</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>© 2026 the authors · <a href="https://pairs-lab.github.io/">PAIRS Lab</a> · Results shown are from the manuscript under review and may change.</p>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
